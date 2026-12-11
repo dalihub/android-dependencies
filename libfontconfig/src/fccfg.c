@@ -38,6 +38,19 @@
 #define S_ISFIFO(m) 0
 #endif
 
+#ifdef FC_ANDROID_APP_CONFIG
+/* DALi's JNI entry points set these paths before creating the first FcConfig.
+ * Keep this legacy export with the configuration code linked into Adaptor. */
+__attribute__((visibility("default"))) void
+FcConfigPathInit (const char *path, const char *file)
+{
+    if (path && *path)
+        setenv ("FONTCONFIG_PATH", path, 1);
+    if (file && *file)
+        setenv ("FONTCONFIG_FILE", file, 1);
+}
+#endif
+
 static FcConfig    *_fcConfig; /* MT-safe */
 static FcMutex	   *_lock;
 

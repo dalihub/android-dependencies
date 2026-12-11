@@ -26,4 +26,3 @@ src/fcstr.c
 src/fcweight.c
 src/fcxml.c
 src/ftglue.c
-android/fc-android.c
