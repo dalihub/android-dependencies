@@ -2519,6 +2519,12 @@ FcConfigXdgCacheHome (void)
 	return NULL;
     if (env && env[0])
 	ret = FcStrCopy ((const FcChar8 *)env);
+#ifdef FC_ANDROID_APP_CONFIG
+    /* JNI supplies the extracted config directory, but Android apps may have
+     * neither HOME nor an XDG cache directory. Keep caches outside the fonts. */
+    else if ((env = getenv ("FONTCONFIG_PATH")) && env[0] == '/' && !strchr (env, ':'))
+        ret = FcStrBuildFilename ((const FcChar8 *) env, (const FcChar8 *) "../.cache", NULL);
+#endif
     else
     {
 	const FcChar8 *home = FcConfigHome ();

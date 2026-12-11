@@ -132,8 +132,13 @@ FcInitLoadOwnConfig (FcConfig *config)
 	    fprintf (stderr,
 		     "Fontconfig warning: adding <cachedir prefix=\"xdg\">fontconfig</cachedir>\n");
 
+#ifdef FC_ANDROID_APP_CONFIG
+	/* Legacy DALi assets omit <cachedir>. Use the writable app cache. */
+	if (!FcConfigAddCacheDir (config, prefix))
+#else
 	if (!FcConfigAddCacheDir (config, (FcChar8 *) FC_CACHEDIR) ||
 	    !FcConfigAddCacheDir (config, (FcChar8 *) prefix))
+#endif
 	{
 	    FcConfig *fallback;
 	    const FcChar8 *sysroot;
