@@ -1,0 +1,13 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+confdir=@FONTCONFIG_INSTALL_PATH@
+
+Name: Fontconfig
+Description: Font configuration and customization library
+Version: @PROJECT_VERSION@
+Requires: freetype2
+Requires.private: expat
+Libs: -L${libdir} -lfontconfig
+Libs.private: -lm
+Cflags: -I${includedir}

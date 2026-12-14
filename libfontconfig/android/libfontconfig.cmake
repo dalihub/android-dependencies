@@ -1,0 +1,5 @@
+include(CMakeFindDependencyMacro)
+find_dependency(Freetype 2.8.1 MODULE)
+find_dependency(EXPAT MODULE)
+find_dependency(Threads)
+include("${CMAKE_CURRENT_LIST_DIR}/fontconfig-targets.cmake")

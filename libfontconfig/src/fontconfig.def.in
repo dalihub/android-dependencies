@@ -1,5 +1,3 @@
-LIBRARY fontconfig
-VERSION @LT_CURRENT@.@LT_REVISION@
 EXPORTS
 	FcAtomicCreate
 	FcAtomicDeleteNew
@@ -13,10 +11,18 @@ EXPORTS
 	FcBlanksCreate
 	FcBlanksDestroy
 	FcBlanksIsMember
+	FcCacheCopySet
+	FcCacheCreateTagFile
+	FcCacheDir
+	FcCacheNumFont
+	FcCacheNumSubdir
+	FcCacheSubdir
 	FcCharSetAddChar
 	FcCharSetCopy
 	FcCharSetCount
+	FcCharSetCoverage
 	FcCharSetCreate
+	FcCharSetDelChar
 	FcCharSetDestroy
 	FcCharSetEqual
 	FcCharSetFirstPage
@@ -24,6 +30,8 @@ EXPORTS
 	FcCharSetIntersect
 	FcCharSetIntersectCount
 	FcCharSetIsSubset
+	FcCharSetMerge
+	FcCharSetNew
 	FcCharSetNextPage
 	FcCharSetSubtract
 	FcCharSetSubtractCount
@@ -34,26 +42,49 @@ EXPORTS
 	FcConfigBuildFonts
 	FcConfigCreate
 	FcConfigDestroy
+	FcConfigEnableHome
+	FcConfigFileInfoIterGet
+	FcConfigFileInfoIterInit
+	FcConfigFileInfoIterNext
 	FcConfigFilename
 	FcConfigGetBlanks
 	FcConfigGetCache
+	FcConfigGetCacheDirs
 	FcConfigGetConfigDirs
 	FcConfigGetConfigFiles
 	FcConfigGetCurrent
 	FcConfigGetFontDirs
 	FcConfigGetFonts
+	FcConfigGetRescanInterval
 	FcConfigGetRescanInverval
+	FcConfigGetSysRoot
+	FcConfigHome
 	FcConfigParseAndLoad
+	FcConfigParseAndLoadFromMemory
+	FcConfigReference
 	FcConfigSetCurrent
+	FcConfigSetRescanInterval
 	FcConfigSetRescanInverval
+	FcConfigSetSysRoot
 	FcConfigSubstitute
 	FcConfigSubstituteWithPat
 	FcConfigUptoDate
 	FcDefaultSubstitute
+	FcDirCacheClean
+	FcDirCacheCreateUUID
+	FcDirCacheDeleteUUID
+	FcDirCacheLoad
+	FcDirCacheLoadFile
+	FcDirCacheRead
+	FcDirCacheRescan
+	FcDirCacheUnlink
+	FcDirCacheUnload
 	FcDirCacheValid
 	FcDirSave
 	FcDirScan
+	FcFileIsDir
 	FcFileScan
+	FcFini
 	FcFontList
 	FcFontMatch
 	FcFontRenderPrepare
@@ -68,21 +99,33 @@ EXPORTS
 	FcFontSort
 	FcFreeTypeCharIndex
 	FcFreeTypeCharSet
+	FcFreeTypeCharSetAndSpacing
 	FcFreeTypeQuery
+	FcFreeTypeQueryAll
+	FcFreeTypeQueryFace
+	FcGetDefaultLangs
+	FcGetLangs
 	FcGetVersion
 	FcInit
 	FcInitBringUptoDate
 	FcInitLoadConfig
 	FcInitLoadConfigAndFonts
 	FcInitReinitialize
+	FcLangGetCharSet
+	FcLangNormalize
 	FcLangSetAdd
 	FcLangSetCompare
+	FcLangSetContains
 	FcLangSetCopy
 	FcLangSetCreate
+	FcLangSetDel
 	FcLangSetDestroy
 	FcLangSetEqual
-	FcLangSetHasLang
+	FcLangSetGetLangs
 	FcLangSetHash
+	FcLangSetHasLang
+	FcLangSetSubtract
+	FcLangSetUnion
 	FcMatrixCopy
 	FcMatrixEqual
 	FcMatrixMultiply
@@ -111,6 +154,7 @@ EXPORTS
 	FcPatternAddInteger
 	FcPatternAddLangSet
 	FcPatternAddMatrix
+	FcPatternAddRange
 	FcPatternAddString
 	FcPatternAddWeak
 	FcPatternBuild
@@ -120,6 +164,9 @@ EXPORTS
 	FcPatternDuplicate
 	FcPatternEqual
 	FcPatternEqualSubset
+	FcPatternFilter
+	FcPatternFindIter
+	FcPatternFormat
 	FcPatternGet
 	FcPatternGetBool
 	FcPatternGetCharSet
@@ -128,21 +175,41 @@ EXPORTS
 	FcPatternGetInteger
 	FcPatternGetLangSet
 	FcPatternGetMatrix
+	FcPatternGetRange
 	FcPatternGetString
+	FcPatternGetWithBinding
 	FcPatternHash
+	FcPatternIterEqual
+	FcPatternIterGetObject
+	FcPatternIterGetValue
+	FcPatternIterIsValid
+	FcPatternIterNext
+	FcPatternIterStart
+	FcPatternIterValueCount
+	FcPatternObjectCount
 	FcPatternPrint
 	FcPatternReference
+	FcPatternRemove
 	FcPatternVaBuild
+	FcRangeCopy
+	FcRangeCreateDouble
+	FcRangeCreateInteger
+	FcRangeDestroy
+	FcRangeGetDouble
 	FcStrBasename
-	FcStrCmp
+	FcStrBuildFilename
 	FcStrCmp
 	FcStrCmpIgnoreCase
 	FcStrCopy
 	FcStrCopyFilename
 	FcStrDirname
+	FcStrDowncase
+	FcStrFree
 	FcStrListCreate
 	FcStrListDone
+	FcStrListFirst
 	FcStrListNext
+	FcStrPlus
 	FcStrSetAdd
 	FcStrSetAddFilename
 	FcStrSetCreate
@@ -150,6 +217,8 @@ EXPORTS
 	FcStrSetDestroy
 	FcStrSetEqual
 	FcStrSetMember
+	FcStrStr
+	FcStrStrIgnoreCase
 	FcUcs4ToUtf8
 	FcUtf16Len
 	FcUtf16ToUcs4
@@ -159,3 +228,7 @@ EXPORTS
 	FcValueEqual
 	FcValuePrint
 	FcValueSave
+	FcWeightFromOpenType
+	FcWeightFromOpenTypeDouble
+	FcWeightToOpenType
+	FcWeightToOpenTypeDouble
